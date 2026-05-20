@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Espresso",
+    "description": "A bold double shot with crema, chocolate depth, and a clean roasted finish.",
+    "price": 3.2,
+    "image_url": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=85",
+    "category": "Hot Coffee"
+  },
+  {
+    "id": 2,
+    "name": "Latte",
+    "description": "Silky steamed milk, balanced espresso, and a warm caramel-like finish.",
+    "price": 4.8,
+    "image_url": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85",
+    "category": "Milk Coffee"
+  },
+  {
+    "id": 3,
+    "name": "Cold Brew",
+    "description": "Slow-steeped for 18 hours with a smooth body, low acidity, and cocoa notes.",
+    "price": 5.4,
+    "image_url": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85",
+    "category": "Cold Coffee"
+  }
+]

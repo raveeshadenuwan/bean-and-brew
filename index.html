@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bean & Brew | Boutique Coffee Shop</title>
+  <meta name="description" content="Bean & Brew is a warm, modern boutique coffee shop experience with handcrafted espresso, latte, cold brew, pastries, and online ordering." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#2B1710',
+            mocha: '#5A3526',
+            cream: '#F7EFE5',
+            latte: '#D8B08C',
+            caramel: '#C7773E',
+            gold: '#D6A85A'
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Inter', 'ui-sans-serif', 'system-ui']
+          },
+          boxShadow: {
+            premium: '0 24px 80px rgba(43, 23, 16, 0.18)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: #F7EFE5;
+      color: #2B1710;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .08;
+      z-index: 60;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(90,53,38,.35) 0 1px, transparent 1px),
+        radial-gradient(circle at 80% 10%, rgba(90,53,38,.25) 0 1px, transparent 1px);
+      background-size: 22px 22px, 31px 31px;
+      mix-blend-mode: multiply;
+    }
+
+    .hero-card {
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cart-open {
+      transform: translateX(0) !important;
+    }
+
+    .menu-open {
+      max-height: 520px !important;
+      opacity: 1 !important;
+    }
+  </style>
+</head>
+
+<body class="overflow-x-hidden">
+  <div class="grain"></div>
+
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/20 bg-cream/75 backdrop-blur-2xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <a href="#" class="flex items-center gap-3" aria-label="Bean and Brew homepage">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-espresso text-xl text-cream shadow-lg">☕</span>
+        <span>
+          <span class="block font-display text-2xl font-black leading-none tracking-tight text-espresso">Bean & Brew</span>
+          <span class="block text-xs font-semibold uppercase tracking-[0.28em] text-mocha/60">Boutique Coffee</span>
+        </span>
+      </a>
+
+      <div class="hidden items-center gap-8 lg:flex">
+        <a class="text-sm font-bold text-mocha/80 transition hover:text-caramel" href="#menu">Menu</a>
+        <a class="text-sm font-bold text-mocha/80 transition hover:text-caramel" href="#experience">Experience</a>
+        <a class="text-sm font-bold text-mocha/80 transition hover:text-caramel" href="#story">Story</a>
+        <a class="text-sm font-bold text-mocha/80 transition hover:text-caramel" href="#visit">Visit</a>
+      </div>
+
+      <div class="hidden items-center gap-3 lg:flex">
+        <button id="cartBtn" class="group relative rounded-full border border-espresso/15 bg-white/70 px-5 py-3 text-sm font-extrabold text-espresso shadow-sm transition hover:-translate-y-0.5 hover:border-caramel hover:bg-white">
+          Cart
+          <span id="cartCount" class="absolute -right-2 -top-2 grid h-6 min-w-6 place-items-center rounded-full bg-caramel px-1 text-xs text-white">0</span>
+        </button>
+        <a href="#menu" class="rounded-full bg-espresso px-6 py-3 text-sm font-extrabold text-cream shadow-lg transition hover:-translate-y-0.5 hover:bg-caramel">
+          Order Now
+        </a>
+      </div>
+
+      <button id="mobileToggle" class="grid h-11 w-11 place-items-center rounded-xl bg-espresso text-cream lg:hidden" aria-label="Open mobile menu">
+        <span class="text-2xl leading-none">≡</span>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="max-h-0 overflow-hidden border-t border-espresso/10 bg-cream/95 px-5 opacity-0 transition-all duration-300 lg:hidden">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 py-5">
+        <a class="rounded-2xl px-4 py-3 font-bold text-mocha transition hover:bg-white" href="#menu">Menu</a>
+        <a class="rounded-2xl px-4 py-3 font-bold text-mocha transition hover:bg-white" href="#experience">Experience</a>
+        <a class="rounded-2xl px-4 py-3 font-bold text-mocha transition hover:bg-white" href="#story">Story</a>
+        <a class="rounded-2xl px-4 py-3 font-bold text-mocha transition hover:bg-white" href="#visit">Visit</a>
+        <button id="mobileCartBtn" class="rounded-2xl bg-espresso px-4 py-3 text-left font-extrabold text-cream">Open Cart</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="relative min-h-screen overflow-hidden pt-32">
+      <div class="absolute left-1/2 top-24 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-latte/30 blur-3xl"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:pt-12">
+        <div class="reveal relative z-10">
+          <span class="mb-5 inline-flex items-center gap-2 rounded-full border border-espresso/10 bg-white/60 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.24em] text-caramel shadow-sm">
+            Small batch • Fresh roast • Crafted daily
+          </span>
+
+          <h1 class="font-display text-6xl font-black leading-[0.92] tracking-tight text-espresso sm:text-7xl lg:text-8xl">
+            Slow coffee for fast days.
+          </h1>
+
+          <p class="mt-7 max-w-xl text-lg leading-8 text-mocha/75">
+            Discover a boutique cafe experience built around warm interiors, carefully sourced beans, handcrafted drinks, and a smooth online ordering journey.
+          </p>
+
+          <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+            <a href="#menu" class="group inline-flex items-center justify-center rounded-full bg-espresso px-8 py-4 text-base font-extrabold text-cream shadow-premium transition hover:-translate-y-1 hover:bg-caramel">
+              Explore Menu
+              <span class="ml-3 transition group-hover:translate-x-1">→</span>
+            </a>
+            <a href="#visit" class="inline-flex items-center justify-center rounded-full border border-espresso/15 bg-white/70 px-8 py-4 text-base font-extrabold text-espresso transition hover:-translate-y-1 hover:border-caramel hover:bg-white">
+              Book a Table
+            </a>
+          </div>
+
+          <div class="mt-12 grid max-w-xl grid-cols-3 gap-4">
+            <div class="rounded-3xl border border-white/70 bg-white/55 p-5 shadow-sm backdrop-blur">
+              <p class="font-display text-3xl font-black text-espresso">18h</p>
+              <p class="mt-1 text-xs font-bold uppercase tracking-widest text-mocha/60">Cold Brew</p>
+            </div>
+            <div class="rounded-3xl border border-white/70 bg-white/55 p-5 shadow-sm backdrop-blur">
+              <p class="font-display text-3xl font-black text-espresso">92°</p>
+              <p class="mt-1 text-xs font-bold uppercase tracking-widest text-mocha/60">Brew Heat</p>
+            </div>
+            <div class="rounded-3xl border border-white/70 bg-white/55 p-5 shadow-sm backdrop-blur">
+              <p class="font-display text-3xl font-black text-espresso">4.9</p>
+              <p class="mt-1 text-xs font-bold uppercase tracking-widest text-mocha/60">Cafe Love</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal relative z-10">
+          <div class="hero-card relative rounded-[2.5rem] bg-espresso p-3 shadow-premium">
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=85"
+              alt="Freshly poured artisan coffee in a warm boutique cafe"
+              class="h-[560px] w-full rounded-[2rem] object-cover"
+            />
+            <div class="absolute bottom-8 left-8 right-8 rounded-[2rem] border border-white/20 bg-white/15 p-5 text-cream shadow-2xl backdrop-blur-xl">
+              <p class="text-sm font-bold uppercase tracking-[0.26em] text-cream/70">Today’s Signature</p>
+              <div class="mt-2 flex items-end justify-between gap-4">
+                <div>
+                  <h2 class="font-display text-3xl font-black">Caramel Cloud Latte</h2>
+                  <p class="mt-1 text-sm text-cream/75">Velvet milk, espresso, caramel finish.</p>
+                </div>
+                <span class="rounded-full bg-cream px-4 py-2 text-sm font-black text-espresso">$5.90</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="bg-espresso py-16 text-cream">
+      <div class="mx-auto grid max-w-7xl gap-6 px-5 lg:grid-cols-3 lg:px-8">
+        <div class="reveal rounded-[2rem] border border-white/10 bg-white/5 p-8">
+          <span class="text-3xl">🔥</span>
+          <h3 class="mt-5 font-display text-3xl font-black">Roasted in small batches</h3>
+          <p class="mt-3 text-sm leading-7 text-cream/70">Beans are roasted with controlled heat curves for deeper aroma and balanced sweetness.</p>
+        </div>
+        <div class="reveal rounded-[2rem] border border-white/10 bg-white/5 p-8">
+          <span class="text-3xl">🥐</span>
+          <h3 class="mt-5 font-display text-3xl font-black">Cafe pairing culture</h3>
+          <p class="mt-3 text-sm leading-7 text-cream/70">Seasonal pastries, clean plating, and drinks designed to feel premium without being complicated.</p>
+        </div>
+        <div class="reveal rounded-[2rem] border border-white/10 bg-white/5 p-8">
+          <span class="text-3xl">⚡</span>
+          <h3 class="mt-5 font-display text-3xl font-black">Fast digital ordering</h3>
+          <p class="mt-3 text-sm leading-7 text-cream/70">A simple cart, clear pricing, and smooth checkout flow for pickup and cafe orders.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal mx-auto max-w-3xl text-center">
+          <span class="text-sm font-extrabold uppercase tracking-[0.28em] text-caramel">Featured Drinks</span>
+          <h2 class="mt-4 font-display text-5xl font-black tracking-tight text-espresso lg:text-6xl">Cafe favorites, crafted with care.</h2>
+          <p class="mt-5 text-lg leading-8 text-mocha/70">Every cup is made with carefully selected beans, clean recipes, and a warm boutique presentation.</p>
+        </div>
+
+        <div class="mt-14 grid gap-7 md:grid-cols-3">
+          <article class="product-card reveal group overflow-hidden rounded-[2.3rem] border border-espresso/10 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-premium" data-name="Espresso" data-price="3.20">
+            <div class="overflow-hidden p-3">
+              <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=85" alt="Rich espresso served in a ceramic cup" class="h-72 w-full rounded-[1.8rem] object-cover transition duration-700 group-hover:scale-110">
+            </div>
+            <div class="p-7">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="font-display text-3xl font-black text-espresso">Espresso</h3>
+                  <p class="mt-3 text-sm leading-7 text-mocha/70">A bold double shot with crema, chocolate depth, and a clean roasted finish.</p>
+                </div>
+                <span class="rounded-full bg-cream px-4 py-2 text-sm font-black text-caramel">$3.20</span>
+              </div>
+              <button class="add-to-cart mt-7 w-full rounded-full bg-espresso px-6 py-4 text-sm font-extrabold text-cream transition hover:bg-caramel">
+                Add to Cart
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card reveal group overflow-hidden rounded-[2.3rem] border border-espresso/10 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-premium" data-name="Latte" data-price="4.80">
+            <div class="overflow-hidden p-3">
+              <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="Creamy latte with smooth milk art" class="h-72 w-full rounded-[1.8rem] object-cover transition duration-700 group-hover:scale-110">
+            </div>
+            <div class="p-7">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="font-display text-3xl font-black text-espresso">Latte</h3>
+                  <p class="mt-3 text-sm leading-7 text-mocha/70">Silky steamed milk, balanced espresso, and a warm caramel-like finish.</p>
+                </div>
+                <span class="rounded-full bg-cream px-4 py-2 text-sm font-black text-caramel">$4.80</span>
+              </div>
+              <button class="add-to-cart mt-7 w-full rounded-full bg-espresso px-6 py-4 text-sm font-extrabold text-cream transition hover:bg-caramel">
+                Add to Cart
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card reveal group overflow-hidden rounded-[2.3rem] border border-espresso/10 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-premium" data-name="Cold Brew" data-price="5.40">
+            <div class="overflow-hidden p-3">
+              <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85" alt="Iced cold brew coffee served in a glass" class="h-72 w-full rounded-[1.8rem] object-cover transition duration-700 group-hover:scale-110">
+            </div>
+            <div class="p-7">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="font-display text-3xl font-black text-espresso">Cold Brew</h3>
+                  <p class="mt-3 text-sm leading-7 text-mocha/70">Slow-steeped for 18 hours with a smooth body, low acidity, and cocoa notes.</p>
+                </div>
+                <span class="rounded-full bg-cream px-4 py-2 text-sm font-black text-caramel">$5.40</span>
+              </div>
+              <button class="add-to-cart mt-7 w-full rounded-full bg-espresso px-6 py-4 text-sm font-extrabold text-cream transition hover:bg-caramel">
+                Add to Cart
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="bg-white py-24">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
+        <div class="reveal grid grid-cols-2 gap-4">
+          <img src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?auto=format&fit=crop&w=800&q=85" alt="Boutique coffee shop interior with warm lighting" class="h-96 rounded-[2rem] object-cover shadow-lg">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=85" alt="Coffee beans being prepared for brewing" class="mt-12 h-96 rounded-[2rem] object-cover shadow-lg">
+        </div>
+        <div class="reveal">
+          <span class="text-sm font-extrabold uppercase tracking-[0.28em] text-caramel">Our Story</span>
+          <h2 class="mt-4 font-display text-5xl font-black leading-tight text-espresso">Designed for people who love quiet luxury.</h2>
+          <p class="mt-6 text-lg leading-8 text-mocha/70">
+            Bean & Brew blends minimalist design with the warmth of a neighborhood cafe. Our menu focuses on clean recipes, strong bean quality, fast ordering, and a calm place to reset your day.
+          </p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-3xl bg-cream p-6">
+              <p class="font-display text-4xl font-black">12+</p>
+              <p class="mt-1 text-sm font-bold uppercase tracking-widest text-mocha/60">Signature drinks</p>
+            </div>
+            <div class="rounded-3xl bg-cream p-6">
+              <p class="font-display text-4xl font-black">7am</p>
+              <p class="mt-1 text-sm font-bold uppercase tracking-widest text-mocha/60">Daily opening</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal overflow-hidden rounded-[2.5rem] bg-espresso shadow-premium lg:grid lg:grid-cols-[1fr_.85fr]">
+          <div class="p-8 text-cream sm:p-12 lg:p-16">
+            <span class="text-sm font-extrabold uppercase tracking-[0.28em] text-gold">Visit Bean & Brew</span>
+            <h2 class="mt-4 font-display text-5xl font-black leading-tight lg:text-6xl">Reserve your calm corner.</h2>
+            <p class="mt-5 max-w-xl text-lg leading-8 text-cream/70">
+              Visit us for handcrafted coffee, fresh pastries, comfortable seating, and a premium cafe atmosphere built around slow moments.
+            </p>
+
+            <form id="bookingForm" class="mt-9 grid gap-4 sm:grid-cols-2">
+              <input class="rounded-2xl border border-white/10 bg-white/10 px-5 py-4 text-cream outline-none placeholder:text-cream/45 focus:border-gold" type="text" name="name" placeholder="Your name" required>
+              <input class="rounded-2xl border border-white/10 bg-white/10 px-5 py-4 text-cream outline-none placeholder:text-cream/45 focus:border-gold" type="email" name="email" placeholder="Email address" required>
+              <input class="rounded-2xl border border-white/10 bg-white/10 px-5 py-4 text-cream outline-none placeholder:text-cream/45 focus:border-gold" type="date" name="date" required>
+              <input class="rounded-2xl border border-white/10 bg-white/10 px-5 py-4 text-cream outline-none placeholder:text-cream/45 focus:border-gold" type="time" name="time" required>
+              <button class="sm:col-span-2 rounded-full bg-gold px-8 py-4 font-extrabold text-espresso transition hover:-translate-y-1 hover:bg-cream" type="submit">
+                Request Table
+              </button>
+            </form>
+          </div>
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=85" alt="Warm coffee shop counter with boutique cafe atmosphere" class="h-full min-h-[420px] w-full object-cover">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-espresso/10 bg-cream py-10">
+    <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 text-sm text-mocha/65 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+      <p class="font-semibold">© 2026 Bean & Brew. Crafted for premium cafe experiences.</p>
+      <div class="flex gap-5 font-bold">
+        <a class="hover:text-caramel" href="#menu">Menu</a>
+        <a class="hover:text-caramel" href="#story">Story</a>
+        <a class="hover:text-caramel" href="#visit">Visit</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cartOverlay" class="fixed inset-0 z-[70] hidden bg-espresso/50 backdrop-blur-sm"></div>
+
+  <aside id="cartDrawer" class="fixed right-0 top-0 z-[80] flex h-full w-full max-w-md translate-x-full flex-col bg-cream shadow-2xl transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-espresso/10 p-6">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-[0.24em] text-caramel">Your order</p>
+        <h2 class="font-display text-3xl font-black text-espresso">Cart</h2>
+      </div>
+      <button id="closeCart" class="grid h-11 w-11 place-items-center rounded-full bg-espresso text-xl text-cream transition hover:bg-caramel" aria-label="Close cart">×</button>
+    </div>
+
+    <div id="cartItems" class="flex-1 space-y-4 overflow-auto p-6">
+      <p class="rounded-3xl bg-white p-5 text-sm font-semibold text-mocha/70">Your cart is empty. Add a drink from the featured menu.</p>
+    </div>
+
+    <div class="border-t border-espresso/10 p-6">
+      <div class="mb-5 flex items-center justify-between text-lg font-black">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button id="checkoutBtn" class="w-full rounded-full bg-espresso px-8 py-4 font-extrabold text-cream transition hover:bg-caramel">
+        Checkout Order
+      </button>
+    </div>
+  </aside>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 z-[90] hidden -translate-x-1/2 rounded-full bg-espresso px-6 py-4 text-sm font-extrabold text-cream shadow-2xl">
+    Added to cart
+  </div>
+
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const cartBtn = document.getElementById('cartBtn');
+    const mobileCartBtn = document.getElementById('mobileCartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const closeCart = document.getElementById('closeCart');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const toast = document.getElementById('toast');
+
+    const cart = [];
+
+    mobileToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('menu-open');
+    });
+
+    function openCart() {
+      cartDrawer.classList.add('cart-open');
+      cartOverlay.classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      cartDrawer.classList.remove('cart-open');
+      cartOverlay.classList.add('hidden');
+    }
+
+    cartBtn.addEventListener('click', openCart);
+    mobileCartBtn.addEventListener('click', openCart);
+    closeCart.addEventListener('click', closeCartDrawer);
+    cartOverlay.addEventListener('click', closeCartDrawer);
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 1600);
+    }
+
+    function renderCart() {
+      cartItems.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="rounded-3xl bg-white p-5 text-sm font-semibold text-mocha/70">Your cart is empty. Add a drink from the featured menu.</p>';
+      } else {
+        cart.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-4 rounded-3xl bg-white p-5 shadow-sm';
+          row.innerHTML = `
+            <div>
+              <h3 class="font-display text-xl font-black text-espresso">${item.name}</h3>
+              <p class="mt-1 text-sm font-semibold text-mocha/60">$${item.price.toFixed(2)} × ${item.quantity}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="decrease grid h-9 w-9 place-items-center rounded-full bg-cream font-black text-espresso" data-index="${index}">−</button>
+              <button class="increase grid h-9 w-9 place-items-center rounded-full bg-espresso font-black text-cream" data-index="${index}">+</button>
+            </div>
+          `;
+          cartItems.appendChild(row);
+        });
+      }
+
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      cartCount.textContent = count;
+      cartTotal.textContent = `$${total.toFixed(2)}`;
+
+      document.querySelectorAll('.increase').forEach(button => {
+        button.addEventListener('click', () => {
+          cart[Number(button.dataset.index)].quantity += 1;
+          renderCart();
+        });
+      });
+
+      document.querySelectorAll('.decrease').forEach(button => {
+        button.addEventListener('click', () => {
+          const item = cart[Number(button.dataset.index)];
+          item.quantity -= 1;
+          if (item.quantity <= 0) {
+            cart.splice(Number(button.dataset.index), 1);
+          }
+          renderCart();
+        });
+      });
+    }
+
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', event => {
+        const card = event.target.closest('.product-card');
+        const name = card.dataset.name;
+        const price = Number(card.dataset.price);
+        const existing = cart.find(item => item.name === name);
+
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ name, price, quantity: 1 });
+        }
+
+        renderCart();
+        showToast(`${name} added to cart`);
+      });
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast('Add at least one drink first');
+        return;
+      }
+      showToast('Order ready for backend checkout');
+      openCart();
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', event => {
+      event.preventDefault();
+      showToast('Table request received');
+      event.target.reset();
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
